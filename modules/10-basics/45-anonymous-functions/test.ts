@@ -1,9 +1,16 @@
-import { expect, expectTypeOf, test } from "vitest";
+import { expect, test } from "vitest";
 
-import getEvenNumbers from "./index";
+import getPrices from "./index";
 
-test("function", () => {
-  expect(getEvenNumbers()).toEqual([8, 100, 34]);
+test("keeps only prices and converts them to numbers", () => {
+  expect(getPrices(["1200", "", "out of stock", "350"])).toEqual([1200, 350]);
+});
 
-  expectTypeOf(getEvenNumbers).returns.toExtend<number[]>();
+test("returns only numbers greater than zero", () => {
+  expect(getPrices(["99.9", "15", "0", "-5", "1"])).toEqual([99.9, 15, 1]);
+});
+
+test("returns an empty array when there are no prices", () => {
+  expect(getPrices(["", "out of stock"])).toEqual([]);
+  expect(getPrices([])).toEqual([]);
 });

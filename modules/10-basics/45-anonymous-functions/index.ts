@@ -1,7 +1,7 @@
-const numbers = [1, 3, 8, 9, 100, 23, 55, 34];
+function getPrices(cells: string[]): number[] {
+  // BEGIN
+  return cells.map((cell) => Number(cell)).filter((price) => price > 0);
+  // END
+}
 
-// BEGIN
-const getEvenNumbers = () => numbers.filter((num) => num % 2 === 0);
-// END
-
-export default getEvenNumbers;
+export default getPrices;
