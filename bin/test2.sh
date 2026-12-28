@@ -44,7 +44,10 @@ EOF
 tsc --noEmit --project "$tsconfig" > "$tsc_log" 2>&1 &
 tsc_pid=$!
 
-FORCE_COLOR=1 vitest related --run "$lesson/test.ts" --no-cache > "$vitest_log" 2>&1
+# --root is required: since version 5 vitest looks for its config only in the root
+# directory, and the default `include` does not match test.ts. `run` fails when no
+# test file is found, while `related` exits with 0 and accepts any solution.
+FORCE_COLOR=1 vitest run --root "$root" "$lesson/test.ts" --no-cache > "$vitest_log" 2>&1
 vitest_status=$?
 
 wait "$tsc_pid"
